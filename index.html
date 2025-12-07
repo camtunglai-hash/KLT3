@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health Reminder – Hộp Thuốc Nhắc Giờ Thông Minh</title>
+    <link rel="shortcut icon" href="./icon.png" type="image/x-icon" />
+    <style>
+      html {
+        scroll-behavior: smooth;
+        scroll-padding: 2em;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f7faff;
+        color: #003366;
+      }
+
+      /* NAVBAR */
+      nav {
+        width: 100%;
+        background-color: #003d80;
+        padding: 15px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      nav ul {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      nav a {
+        text-decoration: none;
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      nav a:hover {
+        color: #ff4b4b;
+      }
+
+      /* HEADER */
+      header {
+        text-align: center;
+        padding: 90px 20px;
+        background-color: #021e4986;
+        color: white;
+        position: relative;
+      }
+      header::before {
+        content: "";
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        z-index: -1;
+        top: 0;
+        left: 0;
+        background: url("./banner.png") center/cover no-repeat,
+          linear-gradient(to bottom, #003d80, #4aa3ff);
+      }
+      header h1 {
+        font-size: 32px;
+        font-weight: 700;
+      }
+
+      /* CONTENT SECTIONS */
+      section {
+        width: 80%;
+        margin: 40px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      section h2 {
+        color: #003d80;
+        margin-bottom: 15px;
+      }
+      section p,
+      li {
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      /* IMAGE GALLERY */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+      .gallery img {
+        width: 100%;
+        height: 100%;
+        background-color: #dcecff;
+        border: 2px solid #003d80;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #003d80;
+        font-size: 16px;
+        font-weight: bold;
+      }
+
+      /* FOOTER */
+      footer {
+        background-color: #003d80;
+        color: white;
+        padding: 15px 25px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 0.8rem;
+        line-height: 1.4;
+      }
+      .img-flex {
+        display: flex;
+        justify-content: space-between;
+      }
+      .img-placeholder {
+        width: 20%;
+        height: 100%;
+        background-color: #dcecff;
+        border: 2px solid #003d80;
+        border-radius: 10px;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        color: #003d80;
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+      .floating-icon {
+        position: absolute;
+        font-size: 40px;
+        opacity: 0.85;
+        animation: float 3s ease-in-out infinite;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+
+      }
+      @media only screen and (max-width: 480px) {
+
+        .floating-icon{
+          display: none;
+        }
+        .img-flex{
+          display: block;
+        }
+        .img-placeholder{
+          width: 100%;
+        }
+        nav ul{
+          gap: 10px;
+        }
+        nav a{
+          font-size: 0.6em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <ul>
+        <li><a href="#y-tuong">Ý tưởng</a></li>
+        <li><a href="#san-pham">Giới thiệu sản phẩm</a></li>
+        <li><a href="#gia-tri">Giá trị thực tiễn</a></li>
+        <li><a href="#hinh-anh">Hình ảnh thực tế</a></li>
+      </ul>
+    </nav>
+
+    <!-- HEADER -->
+    <header>
+      <h1>“Health Reminder – Hộp Thuốc Nhắc Giờ Thông Minh”</h1>
+    </header>
+
+    <!-- SECTION 1: Ý TƯỞNG -->
+    <section id="y-tuong">
+      <h2>Ý tưởng chính của dự án</h2>
+      <p>
+        Theo sự tiến bộ không ngừng của y tế, trí tuệ nhân tạo, tự động hóa, dự
+        án “Hộp thuốc tự động nhắc giờ uống thuốc” được chúng tôi xây dựng với
+        mong muốn hỗ trợ người dùng – đặc biệt là người cao tuổi, người bệnh mãn
+        tính hoặc người hay quên – uống thuốc đúng giờ, đúng liều. Sản phẩm sử
+        dụng công nghệ vi điều khiển Arduino để tạo ra hệ thống nhắc nhở thông
+        minh bằng âm thanh, màn hình hiển thị. Dự án hướng đến việc nâng cao ý
+        thức chăm sóc sức khỏe cá nhân và góp phần giảm thiểu rủi ro do quên
+        uống thuốc.
+      </p>
+    </section>
+
+    <!-- SECTION 2: GIỚI THIỆU SẢN PHẨM -->
+    <section id="san-pham" class="img-flex">
+      <div>
+        <h2>Giới thiệu sản phẩm</h2>
+        <p>
+          Sản phẩm “Hộp thuốc nhắc nhở uống thuốc đúng giờ” là một hộp đựng thuốc
+          được tích hợp chức năng báo giờ bằng âm thanh và ánh sáng, giúp bệnh
+          nhân uống thuốc đúng thời điểm theo chỉ định. Hộp được chia nhiều ngăn
+          để sắp xếp thuốc theo buổi, dễ sử dụng cho cả người lớn tuổi. Đây là
+          giải pháp hỗ trợ quản lý thuốc đơn giản, tiết kiệm và phù hợp cho những
+          người thường xuyên quên uống thuốc hoặc phải dùng thuốc dài ngày.
+        </p>
+      </div>
+    </section>
+    
+    <!-- SECTION 3: GIÁ TRỊ THỰC TIỄN -->
+    <section id="gia-tri" class="img-flex">
+      <div>
+        <h2>Giá trị thực tiễn</h2>
+        <ul>
+          <li>Giúp người dùng uống thuốc đúng giờ, hạn chế quên liều;</li>
+          <li>
+            Hỗ trợ chăm sóc sức khỏe tại nhà, đặc biệt cho người lớn tuổi;
+          </li>
+          <li>Có thể ứng dụng trong bệnh viện, trạm y tế, gia đình.</li>
+        </ul>
+        
+        <h2>Giá trị xã hội</h2>
+        <ul>
+          <li>Góp phần nâng cao nhận thức về việc tuân thủ điều trị.</li>
+          <li>Tạo cơ hội học tập, nghiên cứu STEM cho học sinh.</li>
+          <li>
+            Có thể phát triển thành sản phẩm khởi nghiệp phục vụ cộng đồng.
+          </li>
+        </ul>
+      </div>
+      <img class="img-placeholder" src="./anhsp5.jfif" alt="" />
+      <img src="./anhsp6.jfif" class="img-placeholder"></img>
+    </section>
+
+    <!-- SECTION 4: HÌNH ẢNH -->
+    <section id="hinh-anh">
+      <h2>Hình ảnh sản phẩm</h2>
+      <div class="gallery">
+        <img src="./anhsp1.jfif" alt="" />
+        <img src="./anhsp2.jfif" alt="" />
+        <img src="./anhsp3.jfif" alt="" />
+        <img src="./anhsp4.jfif" alt="" />
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>
+        <strong>Nhóm thực hiện:</strong><br />
+        Lai Cẩm Tùng<br />
+        Huỳnh Kiến Toàn<br />
+        Lâm Vĩ Kiệt<br />
+        Trịnh Nguyễn Thành Trung<br />
+        Nguyễn Thế Luân
+      </p>
+      <p><strong>GVHD:</strong> PGS. TS Nguyễn Thế Nhất</p>
+    </footer>
+
+    <!-- Floating Icons -->
+    <div class="floating-icon" style="top: 50%; left: 5%; scale: 300%">💊</div>
+    <div class="floating-icon" style="top: 100%; right: 5%; scale: 300%">
+      🩺
+    </div>
+    <div class="floating-icon" style="top: 150%; left: 3%; scale: 300%">📦</div>
+  </body>
+</html>
